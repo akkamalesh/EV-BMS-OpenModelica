@@ -1,0 +1,8 @@
+
+"Pack Configuration: 108s (324.0 V min / 400 V nom / 453.6 V max), 82.1 Ah (32.84 kWh installed, 27.92 kWh usable)"
+
+"1-RC Thévenin ECM: R₀ = 0.115 Ω, R₁ = 0.045 Ω, C₁ = 2200 F (τ₁ = 99 s)"
+
+"Thermal Network: C_th185000J/K, G_th = 42 W/K, T_amb= 308.15 K"
+
+"Pre-Charge & Contactor Dynamics: R_pre = 60 ohm, C_bus = 2000muF , T_pre = 0.12 s, mechanical opening/closing time constant T_mech=5ms"
