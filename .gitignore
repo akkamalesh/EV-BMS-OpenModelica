@@ -1,0 +1,16 @@
+*.c
+*.h
+*.o
+*.a
+*.dll
+*.so
+*.exe
+*.makefile
+*.libs
+*.log
+*.json
+*.xml
+*_res.mat
+*_init.xml
+*_info.json
+*.bak
