@@ -3,7 +3,7 @@ model Test_bench
     Placement(transformation(origin = {-21, 11}, extent = {{-31, -31}, {31, 31}})));
   BMS_controller bMS_controller annotation(
     Placement(transformation(origin = {-19, -59}, extent = {{-33, -33}, {33, 33}})));
-  Modelica.Blocks.Sources.Step step(height = -9997.5, offset = 1e4, startTime = 1.5)  annotation(
+  Modelica.Blocks.Sources.Step step(height = -9998.9, offset = 1e4, startTime = 1.5)  annotation(
     Placement(transformation(origin = {-84, 86}, extent = {{-10, -10}, {10, 10}})));
   Modelica.Blocks.Math.BooleanToReal K_pos(realTrue = 1e-4, realFalse = 1e5)  annotation(
     Placement(transformation(origin = {-196, 76}, extent = {{-6, -6}, {6, 6}})));
@@ -39,6 +39,8 @@ model Test_bench
     Placement(transformation(origin = {-260, -54}, extent = {{-10, -10}, {10, 10}}, rotation = 180)));
   Modelica.Blocks.Sources.BooleanConstant fault_reset(k = false)  annotation(
     Placement(transformation(origin = {-260, -90}, extent = {{-10, -10}, {10, 10}}, rotation = 90)));
+  Modelica.Electrical.Analog.Sources.StepCurrent stepCurrent(I = 0.1, offset = 0, startTime = 1.5)  annotation(
+    Placement(transformation(origin = {-152, -86}, extent = {{-10, -10}, {10, 10}})));
 equation
   connect(K_pos.y, fo_pos.u) annotation(
     Line(points = {{-190, 76}, {-184, 76}, {-184, 90}, {-176, 90}}, color = {0, 0, 127}));
@@ -108,6 +110,12 @@ equation
     Line(points = {{-244, -6}, {-244, -18}, {-198, -18}, {-198, -42}, {-106, -42}, {-106, 20}, {6, 20}}, color = {0, 0, 127}));
   connect(stateGraph_BMS.K_pos_close, bMS_controller.hv_active) annotation(
     Line(points = {{-230, 20}, {-184, 20}, {-184, -52}, {-96, -52}, {-96, -44}, {-54, -44}}, color = {255, 0, 255}));
+  connect(stepCurrent.n, bat.pin_p) annotation(
+    Line(points = {{-142, -86}, {-80, -86}, {-80, -102}, {92, -102}, {92, 16}, {32, 16}, {32, 38}, {6, 38}}, color = {0, 0, 255}));
+  connect(stepCurrent.p, bat.pin_n) annotation(
+    Line(points = {{-162, -86}, {-166, -86}, {-166, -64}, {-104, -64}, {-104, 38}, {-48, 38}}, color = {0, 0, 255}));
   annotation(
-    uses(Modelica(version = "4.0.0")));
+    uses(Modelica(version = "4.0.0")),
+  Diagram(coordinateSystem(extent = {{-300, 100}, {140, -140}})),
+  version = "");
 end Test_bench;

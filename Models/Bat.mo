@@ -31,7 +31,7 @@ model Bat
     Placement(transformation(origin = {-84, -82}, extent = {{-10, -10}, {10, 10}}, rotation = 90)));
   Modelica.Blocks.Interfaces.RealOutput T_meas annotation(
     Placement(transformation(origin = {16, -66}, extent = {{-10, -10}, {10, 10}}), iconTransformation(origin = {84, 32}, extent = {{-10, -10}, {10, 10}})));
-  Modelica.Blocks.Continuous.Integrator integrator(k = -1/(82.1*3600), y_start = 0.95, initType = Modelica.Blocks.Types.Init.InitialState)  annotation(
+  Modelica.Blocks.Continuous.Integrator integrator(k = -1/(82.1*3600), y_start = 0.13, initType = Modelica.Blocks.Types.Init.InitialState)  annotation(
     Placement(transformation(origin = {-54, 80}, extent = {{-10, -10}, {10, 10}})));
   Modelica.Blocks.Tables.CombiTable1Ds ocv_table(table = {{0.00, 324.0}, {0.10, 367.2}, {0.15, 378.0}, {0.20, 383.4}, {0.40, 394.2}, {0.60, 405.0}, {0.80, 421.2}, {0.95, 442.8}, {1.00, 453.6}}, smoothness = Modelica.Blocks.Types.Smoothness.ContinuousDerivative, columns = {2})  annotation(
     Placement(transformation(origin = {-70, 44}, extent = {{-10, -10}, {10, 10}})));
